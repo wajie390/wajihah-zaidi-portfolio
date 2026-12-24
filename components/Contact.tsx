@@ -63,14 +63,17 @@ export function Contact() {
               </span>
               <span className="mt-2 block text-lg">{site.linkedin.label}</span>
             </a>
-            <div className="border-t border-white/15 pt-4">
+            <a
+              href={site.github.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block border-t border-white/15 pt-4"
+            >
               <span className="block text-[11px] uppercase tracking-[0.18em] text-white/45">
                 GitHub
               </span>
-              <span className="mt-2 block text-lg text-white/70">
-                {site.github.label}
-              </span>
-            </div>
+              <span className="mt-2 block text-lg">{site.github.label}</span>
+            </a>
             <a
               href={site.resumePath}
               download={site.resumeFileName}

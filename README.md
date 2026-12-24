@@ -26,4 +26,4 @@ npm start
 - Project GitHub and demo links: `data/projects.ts`
 - Skills, experience and education: `data/skills.ts`, `data/experience.ts`, `data/education.ts`
 
-GitHub links are intentionally left unset until a real profile or repository URL is available.
+The GitHub profile link is set in `data/site.ts`. Project repository and demo links stay unset until those URLs are available.

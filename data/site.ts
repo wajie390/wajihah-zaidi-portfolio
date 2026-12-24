@@ -13,8 +13,8 @@ export const site = {
     href: "https://www.linkedin.com/in/wajihah-zaidi",
   },
   github: {
-    label: "GitHub profile not yet added",
-    href: null as string | null,
+    label: "github.com/wajie390",
+    href: "https://github.com/wajie390",
   },
   resumePath: "/resume/Wajihah-Zaidi-Resume.pdf",
   resumeFileName: "Wajihah-Zaidi-Resume.pdf",
@@ -32,6 +32,7 @@ export const site = {
 export const navItems = [
   { id: "about", label: "About", href: "/#about" },
   { id: "projects", label: "Work", href: "/#projects" },
+  { id: "skills", label: "Skills", href: "/#skills" },
   { id: "experience", label: "Experience", href: "/#experience" },
   { id: "education", label: "Education", href: "/#education" },
   { id: "contact", label: "Contact", href: "/#contact" },
@@ -39,8 +40,9 @@ export const navItems = [
 
 export const sectionSpyIds = [
   "home",
-  "projects",
   "about",
+  "projects",
+  "skills",
   "experience",
   "education",
   "contact",

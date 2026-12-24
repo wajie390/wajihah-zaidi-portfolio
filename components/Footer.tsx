@@ -23,12 +23,6 @@ export function Footer() {
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/#skills"
-            className="text-sm text-white/60 transition-colors hover:text-white"
-          >
-            Skills
-          </Link>
         </nav>
       </div>
       <div className="border-t border-white/10">
