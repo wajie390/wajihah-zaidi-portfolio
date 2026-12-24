@@ -5,6 +5,7 @@ import {
   OtherProjectDetails,
 } from "@/components/ProjectDetails";
 import {
+  getAdjacentProjects,
   getAllProjectSlugs,
   getFeaturedProject,
   getOtherProject,
@@ -39,15 +40,28 @@ export async function generateMetadata({
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const featured = getFeaturedProject(slug);
+  const adjacent = getAdjacentProjects(slug);
 
   if (featured) {
-    return <FeaturedProjectDetails project={featured} />;
+    return (
+      <FeaturedProjectDetails
+        project={featured}
+        previous={adjacent.previous}
+        next={adjacent.next}
+      />
+    );
   }
 
   const other = getOtherProject(slug);
 
   if (other) {
-    return <OtherProjectDetails project={other} />;
+    return (
+      <OtherProjectDetails
+        project={other}
+        previous={adjacent.previous}
+        next={adjacent.next}
+      />
+    );
   }
 
   notFound();

@@ -17,7 +17,7 @@ export const experience: ExperienceItem[] = [
     duration: "October 2026 – December 2026",
     location: "Putra Heights, Selangor",
     description:
-      "Contributed to the development of HorizSafe, an AI-powered HSSE management platform designed to support workplace safety monitoring through computer vision and CCTV analytics.",
+      "Contributed to HorizSafe, a collaborative proof-of-concept HSSE platform for PetroHorizon Sdn Bhd. The system explores workplace safety monitoring through computer vision and CCTV analytics, and it is not a finished production product.",
     highlights: [
       "Contributed to the development and improvement of the HSSE platform interface.",
       "Worked with Python-based computer vision and AI detection components.",
@@ -28,7 +28,7 @@ export const experience: ExperienceItem[] = [
       "Used Git for version control and collaborative development.",
       "Conducted research on AI models, datasets, system architecture and implementation approaches.",
     ],
-    note: "Collaborative internship project. Contributions were made as part of a team, not as the sole developer of the platform or backend architecture.",
+    note: "Proof of concept for PetroHorizon, still unfinished. Collaborative internship project: contributions were made as part of a team, not as the sole developer of the platform or backend architecture.",
   },
   {
     company: "Satok Bridge Digital",

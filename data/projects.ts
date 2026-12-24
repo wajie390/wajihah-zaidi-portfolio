@@ -7,6 +7,7 @@ export type FeaturedProject = {
   slug: string;
   name: string;
   category: string;
+  year: string;
   subtitle?: string;
   shortDescription: string;
   technologies: string[];
@@ -43,9 +44,72 @@ const pendingDemo: ProjectLink = {
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    slug: "horizsafe",
+    name: "HorizSafe – HSSE AI Platform",
+    category: "Internship / AI and Computer Vision",
+    year: "2026",
+    subtitle:
+      "AI-Powered Video Analytics for Health, Safety, Security & Environment.",
+    shortDescription:
+      "A collaborative proof-of-concept HSSE platform developed for PetroHorizon Sdn Bhd. It explores workplace safety monitoring through CCTV video analytics and is not a finished production system.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Neon PostgreSQL",
+      "OpenCV",
+      "YOLO",
+      "YuNet",
+      "SFace",
+    ],
+    github: pendingGithub,
+    demo: pendingDemo,
+    overview:
+      "HorizSafe is a collaborative proof-of-concept HSSE platform developed for PetroHorizon Sdn Bhd during an internship. It explores workplace safety monitoring through CCTV video analytics, computer vision modules and role-based interfaces. The system is still in development and is not a finished production product.",
+    problem:
+      "Workplace safety monitoring often depends on manual observation. The platform explores how CCTV analytics can support HSSE teams with detection, recognition and live camera monitoring.",
+    objectives: [
+      "Support workplace safety monitoring through CCTV video analytics.",
+      "Provide interfaces for different system users, including administrators, HSSE personnel, supervisors and site workers.",
+      "Integrate computer vision modules for recognition, detection and camera monitoring.",
+      "Connect monitoring features with backend APIs and a PostgreSQL database.",
+    ],
+    features: [
+      "Facial Recognition.",
+      "PPE Detection.",
+      "Inappropriate Behaviour Detection.",
+      "People on Board (POB).",
+      "Motion Detection.",
+      "Live Camera Monitoring.",
+    ],
+    process: [
+      "Worked as part of a team on the HSSE platform during the PetroHorizon internship.",
+      "Contributed to role-based web interfaces and dashboards.",
+      "Worked with Python-based computer vision components, including YOLO detection modules.",
+      "Integrated facial recognition using YuNet for face detection and SFace for face recognition.",
+      "Contributed to live camera streaming, camera monitoring and motion-related monitoring logic.",
+      "Used PostgreSQL through Neon and Git as part of the development workflow.",
+    ],
+    contributions: [
+      "Contributed to user interface design and implementation.",
+      "Worked on facial recognition using YuNet and SFace.",
+      "Contributed to live camera streaming and monitoring functionality.",
+      "Worked on motion detection.",
+      "Contributed to API, database and module integration.",
+    ],
+    collaborationNote:
+      "Proof of concept for PetroHorizon Sdn Bhd. This collaborative internship project is not finished. The platform and backend architecture were developed with a team. The contribution notes describe individual contributions only.",
+    screenshots: [
+      { label: "Platform dashboard placeholder" },
+      { label: "Camera monitoring placeholder" },
+      { label: "Recognition module placeholder" },
+    ],
+  },
+  {
     slug: "nutriscan",
     name: "NutriScan",
     category: "Final Year Project / Mobile Application",
+    year: "Final Year Project",
     shortDescription:
       "A mobile nutrition and food-tracking application designed to help users identify food, understand nutritional information and track meals.",
     technologies: [
@@ -96,70 +160,10 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
-    slug: "horizsafe",
-    name: "HorizSafe – HSSE AI Platform",
-    category: "Internship / AI and Computer Vision",
-    subtitle:
-      "AI-Powered Video Analytics for Health, Safety, Security & Environment.",
-    shortDescription:
-      "A collaborative AI-powered HSSE management platform designed to support workplace safety monitoring through CCTV video analytics.",
-    technologies: [
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "Neon PostgreSQL",
-      "OpenCV",
-      "YOLO",
-      "YuNet",
-      "SFace",
-    ],
-    github: pendingGithub,
-    demo: pendingDemo,
-    overview:
-      "HorizSafe is a collaborative HSSE management platform developed during an internship at PetroHorizon Sdn Bhd. It is designed to support workplace safety monitoring through CCTV video analytics, computer vision modules and role-based interfaces.",
-    problem:
-      "Workplace safety monitoring often depends on manual observation. The platform explores how CCTV analytics can support HSSE teams with detection, recognition and live camera monitoring.",
-    objectives: [
-      "Support workplace safety monitoring through CCTV video analytics.",
-      "Provide interfaces for different system users, including administrators, HSSE personnel, supervisors and site workers.",
-      "Integrate computer vision modules for recognition, detection and camera monitoring.",
-      "Connect monitoring features with backend APIs and a PostgreSQL database.",
-    ],
-    features: [
-      "Facial Recognition.",
-      "PPE Detection.",
-      "Inappropriate Behaviour Detection.",
-      "People on Board (POB).",
-      "Motion Detection.",
-      "Live Camera Monitoring.",
-    ],
-    process: [
-      "Worked as part of a team on the HSSE platform during the PetroHorizon internship.",
-      "Contributed to role-based web interfaces and dashboards.",
-      "Worked with Python-based computer vision components, including YOLO detection modules.",
-      "Integrated facial recognition using YuNet for face detection and SFace for face recognition.",
-      "Contributed to live camera streaming, camera monitoring and motion-related monitoring logic.",
-      "Used PostgreSQL through Neon and Git as part of the development workflow.",
-    ],
-    contributions: [
-      "Contributed to user interface design and implementation.",
-      "Worked on facial recognition using YuNet and SFace.",
-      "Contributed to live camera streaming and monitoring functionality.",
-      "Worked on motion detection.",
-      "Contributed to API, database and module integration.",
-    ],
-    collaborationNote:
-      "This was a collaborative internship project. The platform and backend architecture were developed with a team. The notes above describe individual contributions only.",
-    screenshots: [
-      { label: "Platform dashboard placeholder" },
-      { label: "Camera monitoring placeholder" },
-      { label: "Recognition module placeholder" },
-    ],
-  },
-  {
     slug: "waste-sorting-dobot",
     name: "Automated Waste Sorting using Dobot Magician",
     category: "Internship / Robotics and Computer Vision",
+    year: "2023–2024",
     shortDescription:
       "A recyclable-material detection and automated sorting project involving computer vision and robotic arm integration.",
     technologies: ["Python", "YOLOv8", "Dobot Magician"],
@@ -199,6 +203,7 @@ export const featuredProjects: FeaturedProject[] = [
     slug: "waste-classification-cnn",
     name: "Waste Classification using CNN",
     category: "Machine Learning",
+    year: "Academic project",
     shortDescription:
       "A machine learning project involving the development and training of a CNN model to classify waste images into different categories.",
     technologies: ["Python", "CNN", "Deep Learning"],
@@ -336,4 +341,24 @@ export function getAllProjectSlugs() {
     ...featuredProjects.map((project) => project.slug),
     ...otherProjects.map((project) => project.slug),
   ];
+}
+
+export function getAdjacentProjects(slug: string) {
+  const featuredIndex = featuredProjects.findIndex((project) => project.slug === slug);
+  if (featuredIndex >= 0) {
+    return {
+      previous: featuredProjects[featuredIndex - 1] ?? null,
+      next: featuredProjects[featuredIndex + 1] ?? null,
+    };
+  }
+
+  const otherIndex = otherProjects.findIndex((project) => project.slug === slug);
+  if (otherIndex >= 0) {
+    return {
+      previous: otherProjects[otherIndex - 1] ?? null,
+      next: otherProjects[otherIndex + 1] ?? null,
+    };
+  }
+
+  return { previous: null, next: null };
 }

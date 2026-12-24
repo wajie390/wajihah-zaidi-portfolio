@@ -4,6 +4,7 @@ export const site = {
   initials: "WZ",
   role: "Computer Science Undergraduate",
   location: "Sungai Buloh, Selangor, Malaysia",
+  locationShort: "Malaysia",
   email: "wajihahbzaidi@gmail.com",
   phone: "+60-1133003048",
   phoneHref: "tel:+601133003048",
@@ -17,8 +18,11 @@ export const site = {
   },
   resumePath: "/resume/Wajihah-Zaidi-Resume.pdf",
   resumeFileName: "Wajihah-Zaidi-Resume.pdf",
-  headline: "Building Software. Exploring AI. Solving Real Problems.",
+  headline: "Building ideas into digital experiences.",
   intro:
+    "I'm a Computer Science graduate-to-be exploring the intersection of software development, mobile applications and intelligent technologies.",
+  originalHeadline: "Building Software. Exploring AI. Solving Real Problems.",
+  originalIntro:
     "I'm a Computer Science undergraduate with hands-on experience in software development, mobile application development and AI-powered computer vision solutions. I enjoy building practical applications, developing intelligent systems and turning ideas into functional products.",
   careerInterest:
     "Interested in software, mobile, Python and AI/ML roles",
@@ -26,11 +30,18 @@ export const site = {
 } as const;
 
 export const navItems = [
-  { id: "home", label: "Home", href: "/#home" },
   { id: "about", label: "About", href: "/#about" },
-  { id: "skills", label: "Skills", href: "/#skills" },
+  { id: "projects", label: "Work", href: "/#projects" },
   { id: "experience", label: "Experience", href: "/#experience" },
-  { id: "projects", label: "Projects", href: "/#projects" },
   { id: "education", label: "Education", href: "/#education" },
   { id: "contact", label: "Contact", href: "/#contact" },
+] as const;
+
+export const sectionSpyIds = [
+  "home",
+  "projects",
+  "about",
+  "experience",
+  "education",
+  "contact",
 ] as const;

@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { site } from "@/data/site";
 
@@ -20,16 +21,18 @@ const interests = [
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-24 border-b border-line">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-        <SectionHeading
-          eyebrow="About"
-          title="Early-career developer with practical project experience"
-          description="A Computer Science undergraduate building software, mobile applications and AI-powered computer vision solutions."
-        />
+    <section id="about" className="scroll-mt-28 border-t border-black/8">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+        <Reveal>
+          <SectionHeading
+            eyebrow="About"
+            title="An early-career developer, still in the work."
+            description="A Computer Science undergraduate at Universiti Teknologi MARA (UiTM), building software, mobile applications and AI-powered computer vision solutions."
+          />
+        </Reveal>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="space-y-5 text-base leading-7 text-muted">
+        <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+          <Reveal className="space-y-6 text-base leading-8 text-muted">
             <p>
               I am a Computer Science undergraduate at Universiti Teknologi MARA
               (UiTM). My work so far has focused on turning practical problems
@@ -49,37 +52,40 @@ export function About() {
               university projects and internships, and I am looking to continue
               growing in software, mobile and AI-related roles.
             </p>
-            <p>
-              Languages: {site.languages.join(" · ")}
+            <p className="text-sm uppercase tracking-[0.16em] text-mid">
+              {site.languages.join(" · ")}
             </p>
-          </div>
+          </Reveal>
 
-          <div className="space-y-6">
-            <div className="rounded-2xl border border-line bg-surface p-6">
-              <h3 className="font-medium text-ink">Focus areas</h3>
-              <ul className="mt-4 space-y-3">
+          <Reveal delay={0.1} className="space-y-10">
+            <div>
+              <h3 className="text-[11px] uppercase tracking-[0.2em] text-mid">
+                Focus
+              </h3>
+              <ul className="mt-5 space-y-4">
                 {highlights.map((item) => (
-                  <li key={item} className="flex gap-3 text-sm leading-6 text-muted">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{item}</span>
+                  <li key={item} className="border-t border-black/8 pt-4 text-sm leading-6 text-ink">
+                    {item}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-line bg-surface p-6">
-              <h3 className="font-medium text-ink">Career interests</h3>
-              <div className="mt-4 flex flex-wrap gap-2">
+            <div>
+              <h3 className="text-[11px] uppercase tracking-[0.2em] text-mid">
+                Career interests
+              </h3>
+              <div className="mt-5 flex flex-wrap gap-2">
                 {interests.map((interest) => (
                   <span
                     key={interest}
-                    className="rounded-md border border-line bg-bg px-3 py-1.5 text-sm text-ink"
+                    className="rounded-full border border-black/10 px-3 py-1.5 text-sm text-ink"
                   >
                     {interest}
                   </span>
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

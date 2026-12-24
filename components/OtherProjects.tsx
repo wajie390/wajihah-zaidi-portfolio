@@ -1,43 +1,42 @@
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { otherProjects } from "@/data/projects";
 
 export function OtherProjects() {
   return (
-    <section id="other-projects" className="scroll-mt-24 border-b border-line">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-        <SectionHeading
-          eyebrow="More work"
-          title="Other Projects"
-          description="Additional academic and internship projects, described only with the details currently available."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {otherProjects.map((project) => (
-            <article
-              key={project.slug}
-              className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent/40"
-            >
-              <h3 className="font-medium text-ink">{project.name}</h3>
-              <p className="mt-2 flex-1 text-sm leading-6 text-muted">
-                {project.shortDescription}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-md border border-line bg-bg px-2 py-1 text-xs text-ink"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+    <section id="other-projects" className="scroll-mt-28 border-t border-black/8">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+        <Reveal>
+          <SectionHeading
+            eyebrow="More work"
+            title="Other projects"
+            description="Additional academic and internship projects, described only with the details currently available."
+          />
+        </Reveal>
+        <div className="mt-12 divide-y divide-black/8 border-y border-black/8">
+          {otherProjects.map((project, index) => (
+            <Reveal key={project.slug} delay={index * 0.03}>
               <Link
                 href={`/projects/${project.slug}`}
-                className="mt-4 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+                className="group grid gap-3 py-6 transition-colors hover:bg-white/60 sm:grid-cols-[80px_1fr_auto] sm:items-center"
               >
-                View details
+                <span className="text-[11px] uppercase tracking-[0.18em] text-mid">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>
+                  <span className="display block text-3xl text-ink">
+                    {project.name}
+                  </span>
+                  <span className="mt-1 block text-sm text-muted">
+                    {project.shortDescription}
+                  </span>
+                </span>
+                <span className="text-sm text-muted transition-transform group-hover:translate-x-1">
+                  View
+                </span>
               </Link>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>
