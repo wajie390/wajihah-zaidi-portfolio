@@ -5,7 +5,7 @@ import { navItems, site } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden bg-black pb-[env(safe-area-inset-bottom)] text-paper">
+    <footer className="overflow-hidden bg-black text-paper">
       <div className="shell">
         <div className="grid gap-8 border-t border-paper/20 py-10 md:grid-cols-3">
           <div className="flex items-start gap-4">
