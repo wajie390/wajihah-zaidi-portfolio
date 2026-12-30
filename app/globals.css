@@ -31,7 +31,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   overflow-x: clip;
-  background: var(--stone);
+  background-color: var(--black);
+  background-image: linear-gradient(var(--stone), var(--stone));
+  background-repeat: no-repeat;
+  background-size: 100% 100svh;
 }
 
 body {

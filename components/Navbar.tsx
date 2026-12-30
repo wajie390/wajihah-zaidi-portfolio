@@ -112,7 +112,7 @@ export function Navbar() {
         aria-hidden="true"
       />
 
-      <div className="shell relative z-10 flex items-center justify-between gap-3 pt-3 sm:pt-4">
+      <div className="shell relative z-10 flex items-center justify-between gap-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-[max(1rem,env(safe-area-inset-top))]">
         <Link
           href="/#home"
           className="group pointer-events-auto flex items-center bg-black text-paper ring-1 ring-paper/15"
@@ -187,7 +187,7 @@ export function Navbar() {
         <div
           ref={menuRef}
           id="mobile-menu"
-          className="menu-panel pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto bg-black pb-8 pt-24 text-paper lg:hidden"
+          className="menu-panel pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto bg-black pb-[max(2rem,env(safe-area-inset-bottom))] pt-24 text-paper lg:hidden"
         >
           <nav className="shell flex flex-1 flex-col" aria-label="Mobile">
             {navItems.map((item, index) => {

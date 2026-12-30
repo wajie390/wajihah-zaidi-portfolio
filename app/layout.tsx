@@ -3,6 +3,7 @@ import { Archivo, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
+import { ThemeColor } from "@/components/ThemeColor";
 import { site, siteUrl } from "@/data/site";
 import "./globals.css";
 
@@ -57,6 +58,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#e8e7e2",
+  viewportFit: "cover",
 };
 
 const personJsonLd = {
@@ -91,6 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <MotionProvider>
+          <ThemeColor />
           <Navbar />
           <main id="main" className="flex-1">
             {children}
