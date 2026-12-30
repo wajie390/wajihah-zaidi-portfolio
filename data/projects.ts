@@ -21,8 +21,7 @@ export type FeaturedProject = {
   contributions: string[];
   collaborationNote?: string;
   evaluationNote?: string;
-  /** Add `src` (for example "/images/nutriscan-dashboard.png") once a real screenshot is available. */
-  screenshots: { label: string; src?: string }[];
+  screenshots: { label: string }[];
 };
 
 export type OtherProject = {
@@ -31,7 +30,6 @@ export type OtherProject = {
   shortDescription: string;
   technologies: string[];
   details: string[];
-  screenshot?: string;
 };
 
 const pendingGithub: ProjectLink = {
@@ -47,7 +45,7 @@ const pendingDemo: ProjectLink = {
 export const featuredProjects: FeaturedProject[] = [
   {
     slug: "horizsafe",
-    name: "HorizSafe",
+    name: "HorizSafe – HSSE AI Platform",
     category: "Internship / AI and Computer Vision",
     year: "2026",
     subtitle:

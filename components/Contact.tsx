@@ -1,20 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { DownloadIcon, GitHubIcon, LinkedInIcon } from "@/components/Icons";
-import { Reveal, TextReveal } from "@/components/Reveal";
-import { ArrowUpRight } from "@/components/ui";
+import { FormEvent, useState } from "react";
+import { Reveal } from "@/components/Reveal";
+import { SectionHeading } from "@/components/SectionHeading";
+import { DownloadIcon } from "@/components/Icons";
 import { site } from "@/data/site";
-
-const fieldClass =
-  "mt-2 w-full border-b border-paper/30 bg-transparent py-3 text-base text-paper outline-none transition-colors focus:border-lime";
-
-const channels = [
-  { label: "Phone", value: site.phone, href: site.phoneHref },
-  { label: "GitHub", value: site.github.label, href: site.github.href, external: true },
-  { label: "LinkedIn", value: site.linkedin.label, href: site.linkedin.href, external: true },
-  { label: "Location", value: site.location },
-];
 
 export function Contact() {
   const [name, setName] = useState("");
@@ -24,106 +14,122 @@ export function Contact() {
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const subject = encodeURIComponent(`Portfolio enquiry from ${name || "visitor"}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    );
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
   };
 
   return (
-    <section id="contact" className="bg-black text-paper">
-      <div className="shell pb-20 pt-24 lg:pt-36">
-        <div className="flex items-center justify-between border-t border-paper/25 pt-4">
-          <p className="label flex items-center gap-3">
-            <span className="h-2 w-2 bg-lime" aria-hidden="true" />
-            Contact
-          </p>
-          <p className="label text-paper/60" aria-hidden="true">(06)</p>
-        </div>
-
-        <TextReveal text="Let's build something" className="display mt-10 text-[clamp(3.6rem,12vw,12rem)]" />
+    <section id="contact" className="scroll-mt-28 bg-black text-white">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
         <Reveal>
-          <p className="mt-8 max-w-xl text-lg leading-8 text-paper/70">
-            I&apos;m open to opportunities in software development, mobile applications, Python
-            development and AI/ML-related roles. Feel free to get in touch.
-          </p>
+          <SectionHeading
+            invert
+            eyebrow="Contact"
+            title="Let's build something together."
+            description="I'm open to opportunities in software development, mobile applications, Python development and AI/ML-related roles. Feel free to get in touch."
+          />
         </Reveal>
 
-        <a
-          href={`mailto:${site.email}`}
-          className="group mt-14 flex items-center justify-between gap-4 border-y border-paper/25 py-6 transition-colors hover:text-paper"
-        >
-          <span className="min-w-0">
-            <span className="label block text-paper/60">Email</span>
-            <span className="mt-2 block break-all text-[clamp(1.35rem,4.6vw,4.5rem)] font-semibold leading-tight tracking-tight">
-              {site.email}
-            </span>
-          </span>
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center bg-lime text-paper transition-transform duration-500 group-hover:rotate-45 sm:h-20 sm:w-20">
-            <ArrowUpRight className="h-6 w-6" />
-          </span>
-        </a>
-
-        <div className="mt-14 grid gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <dl>
-              {channels.map((channel) => (
-                <div key={channel.label} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-paper/15 py-4">
-                  <dt className="label pt-1 text-paper/60">{channel.label}</dt>
-                  <dd className="min-w-0 break-words">
-                    {channel.href ? (
-                      <a
-                        href={channel.href}
-                        className="underline-link"
-                        {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      >
-                        {channel.value}
-                      </a>
-                    ) : (
-                      channel.value
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={site.resumePath} download={site.resumeFileName} className="btn btn-light">
-                Download resume
-                <DownloadIcon className="h-4 w-4" />
-              </a>
-              <a href={site.github.href} target="_blank" rel="noopener noreferrer" className="btn">
-                GitHub
-                <GitHubIcon className="h-4 w-4" />
-              </a>
-              <a href={site.linkedin.href} target="_blank" rel="noopener noreferrer" className="btn">
-                LinkedIn
-                <LinkedInIcon className="h-4 w-4" />
-              </a>
+        <div className="mt-14 grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+          <Reveal className="space-y-6">
+            <a href={`mailto:${site.email}`} className="block border-t border-white/15 pt-4">
+              <span className="block text-[11px] uppercase tracking-[0.18em] text-white/45">
+                Email
+              </span>
+              <span className="mt-2 block text-lg">{site.email}</span>
+            </a>
+            <a href={site.phoneHref} className="block border-t border-white/15 pt-4">
+              <span className="block text-[11px] uppercase tracking-[0.18em] text-white/45">
+                Phone
+              </span>
+              <span className="mt-2 block text-lg">{site.phone}</span>
+            </a>
+            <div className="border-t border-white/15 pt-4">
+              <span className="block text-[11px] uppercase tracking-[0.18em] text-white/45">
+                Location
+              </span>
+              <span className="mt-2 block text-lg">{site.location}</span>
             </div>
+            <a
+              href={site.linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block border-t border-white/15 pt-4"
+            >
+              <span className="block text-[11px] uppercase tracking-[0.18em] text-white/45">
+                LinkedIn
+              </span>
+              <span className="mt-2 block text-lg">{site.linkedin.label}</span>
+            </a>
+            <a
+              href={site.github.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block border-t border-white/15 pt-4"
+            >
+              <span className="block text-[11px] uppercase tracking-[0.18em] text-white/45">
+                GitHub
+              </span>
+              <span className="mt-2 block text-lg">{site.github.label}</span>
+            </a>
+            <a
+              href={site.resumePath}
+              download={site.resumeFileName}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm text-black"
+            >
+              <DownloadIcon className="h-4 w-4" />
+              Download CV
+            </a>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-            <form onSubmit={onSubmit} className="bg-charcoal p-6 sm:p-10">
-              <h3 className="text-2xl font-semibold tracking-tight">Send a message</h3>
-              <p className="mt-2 text-sm leading-6 text-paper/65">
-                This form opens your email client with the message filled in. It does not send mail
-                from the website itself.
+          <Reveal delay={0.08}>
+            <form onSubmit={onSubmit} className="border-t border-white/15 pt-6">
+              <h3 className="text-lg">Send a message</h3>
+              <p className="mt-2 text-sm leading-6 text-white/60">
+                This form opens your email client with the message filled in. It
+                does not send mail from the website itself.
               </p>
-              <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                <label className="label block">
+              <div className="mt-6 space-y-4">
+                <label className="block text-sm">
                   Name
-                  <input required name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={`${fieldClass} font-sans normal-case tracking-normal`} />
+                  <input
+                    required
+                    name="name"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    className="mt-2 w-full border-b border-white/20 bg-transparent px-0 py-2.5 text-sm text-white outline-none"
+                  />
                 </label>
-                <label className="label block">
+                <label className="block text-sm">
                   Email
-                  <input required type="email" name="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={`${fieldClass} font-sans normal-case tracking-normal`} />
+                  <input
+                    required
+                    type="email"
+                    name="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    className="mt-2 w-full border-b border-white/20 bg-transparent px-0 py-2.5 text-sm text-white outline-none"
+                  />
                 </label>
-                <label className="label block sm:col-span-2">
+                <label className="block text-sm">
                   Message
-                  <textarea required name="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className={`${fieldClass} resize-y font-sans normal-case tracking-normal`} />
+                  <textarea
+                    required
+                    name="message"
+                    rows={5}
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    className="mt-2 w-full resize-y border-b border-white/20 bg-transparent px-0 py-2.5 text-sm text-white outline-none"
+                  />
                 </label>
               </div>
-              <button type="submit" className="btn btn-light mt-8">
+              <button
+                type="submit"
+                className="mt-8 inline-flex rounded-full bg-white px-5 py-3 text-sm text-black"
+              >
                 Open email draft
-                <ArrowUpRight />
               </button>
             </form>
           </Reveal>

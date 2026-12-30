@@ -5,7 +5,6 @@ export const site = {
   role: "Computer Science Undergraduate",
   location: "Sungai Buloh, Selangor, Malaysia",
   locationShort: "Malaysia",
-  timeZone: "Asia/Kuala_Lumpur",
   email: "wajihahbzaidi@gmail.com",
   phone: "+60-1133003048",
   phoneHref: "tel:+601133003048",
@@ -19,24 +18,20 @@ export const site = {
   },
   resumePath: "/resume/Wajihah-Zaidi-Resume.pdf",
   resumeFileName: "Wajihah-Zaidi-Resume.pdf",
-  headline: "I BUILD THINGS THAT THINK, MOVE & WORK.",
+  headline: "Building ideas into digital experiences.",
   intro:
-    "I'm Wajihah, a Computer Science graduate-to-be interested in building practical software, intelligent applications and computer vision solutions.",
+    "I'm a Computer Science graduate-to-be exploring the intersection of software development, mobile applications and intelligent technologies.",
+  originalHeadline: "Building Software. Exploring AI. Solving Real Problems.",
+  originalIntro:
+    "I'm a Computer Science undergraduate with hands-on experience in software development, mobile application development and AI-powered computer vision solutions. I enjoy building practical applications, developing intelligent systems and turning ideas into functional products.",
   careerInterest:
     "Interested in software, mobile, Python and AI/ML roles",
   languages: ["Malay (Native)", "English (MUET Band 4.0)"],
 } as const;
 
-/** Public URL of this deployment. Set NEXT_PUBLIC_SITE_URL when a custom domain is attached. */
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://wajihah-zaidi-portfolio.vercel.app");
-
 export const navItems = [
-  { id: "projects", label: "Work", href: "/#projects" },
   { id: "about", label: "About", href: "/#about" },
+  { id: "projects", label: "Work", href: "/#projects" },
   { id: "skills", label: "Skills", href: "/#skills" },
   { id: "experience", label: "Experience", href: "/#experience" },
   { id: "education", label: "Education", href: "/#education" },
@@ -45,8 +40,8 @@ export const navItems = [
 
 export const sectionSpyIds = [
   "home",
-  "projects",
   "about",
+  "projects",
   "skills",
   "experience",
   "education",

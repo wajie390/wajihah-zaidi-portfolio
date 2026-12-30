@@ -1,15 +1,13 @@
 "use client";
 
-import { motion, useScroll } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { DownloadIcon } from "@/components/Icons";
-import { Monogram, pad } from "@/components/ui";
+import { useEffect, useState } from "react";
 import { navItems, sectionSpyIds, site } from "@/data/site";
+import { CloseIcon, DownloadIcon, MenuIcon } from "@/components/Icons";
 
 function getActiveSection() {
-  const offset = window.innerHeight * 0.35;
+  const offset = 240;
   let currentId = "home";
 
   for (const id of sectionSpyIds) {
@@ -19,10 +17,6 @@ function getActiveSection() {
     }
   }
 
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-    currentId = "contact";
-  }
-
   return currentId;
 }
 
@@ -30,57 +24,36 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [observedId, setObservedId] = useState("home");
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll();
   const isHome = pathname === "/";
-  const activeId = isHome ? observedId : pathname.startsWith("/projects") ? "projects" : "";
+  const activeId = isHome ? observedId : "projects";
 
   useEffect(() => {
-    if (!isHome) return;
+    if (!isHome) {
+      return;
+    }
 
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setObservedId(getActiveSection()));
+    const updateActiveSection = () => {
+      setObservedId(getActiveSection());
     };
 
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("hashchange", updateActiveSection);
 
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("hashchange", updateActiveSection);
     };
   }, [isHome]);
 
   useEffect(() => {
     if (!open) return;
 
-    menuRef.current?.querySelector<HTMLElement>("a")?.focus();
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        toggleRef.current?.focus();
-        return;
-      }
-      if (event.key !== "Tab" || !menuRef.current || !toggleRef.current) return;
-
-      const focusable = [
-        toggleRef.current,
-        ...menuRef.current.querySelectorAll<HTMLElement>("a"),
-      ];
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
       }
     };
 
@@ -93,133 +66,118 @@ export function Navbar() {
     };
   }, [open]);
 
-  const select = (id: string) => {
-    setObservedId(id);
-    setOpen(false);
-  };
-
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <a
         href="#main"
-        className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:bg-lime focus:px-3 focus:py-2 focus:text-sm focus:text-paper"
+        className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-ink"
       >
         Skip to content
       </a>
-      <motion.div
-        className="absolute inset-x-0 top-0 h-[3px] origin-left bg-lime"
-        style={{ scaleX: scrollYProgress }}
-        aria-hidden="true"
-      />
-
-      <div className="shell relative z-10 flex items-center justify-between gap-3 pt-3 sm:pt-4">
+      <div className="pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border border-black/8 bg-white/80 px-3 shadow-[0_8px_30px_rgba(17,17,17,0.04)] backdrop-blur-md sm:px-4">
         <Link
           href="/#home"
-          className="group pointer-events-auto flex items-center bg-black text-paper ring-1 ring-paper/15"
-          onClick={() => select("home")}
-          aria-label={`${site.name}, back to top`}
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-[11px] font-medium tracking-[0.12em] text-white"
+          onClick={() => setOpen(false)}
+          aria-label={`${site.name} home`}
         >
-          <Monogram className="h-11 w-11 transition-transform duration-500 group-hover:-rotate-6" />
-          <span className="label hidden pr-4 sm:inline">{site.name}</span>
+          {site.initials}
         </Link>
 
-        <nav className="pointer-events-auto hidden bg-black p-1 text-paper ring-1 ring-paper/15 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
           {navItems.map((item) => {
             const isActive = activeId === item.id;
             return (
               <Link
                 key={item.id}
                 href={item.href}
-                className={`label relative px-3.5 py-2.5 transition-colors ${
-                  isActive ? "text-paper" : "text-paper/75 hover:text-paper"
+                className={`rounded-full px-2.5 py-1.5 text-sm transition-colors ${
+                  isActive ? "bg-black text-white" : "text-muted hover:text-ink"
                 }`}
-                aria-current={isActive ? "location" : undefined}
-                onClick={() => select(item.id)}
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => setObservedId(item.id)}
               >
-                {isActive ? (
-                  <motion.span
-                    layoutId="nav-active"
-                    className="absolute inset-0 bg-lime"
-                    transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                  />
-                ) : null}
-                <span className="relative">{item.label}</span>
+                {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="pointer-events-auto flex ring-1 ring-paper/15">
+        <div className="hidden items-center gap-2 lg:flex">
           <a
             href={site.resumePath}
             download={site.resumeFileName}
-            className="label hidden h-11 items-center gap-2 bg-black px-4 text-paper transition-colors hover:bg-lime hover:text-paper lg:flex"
+            className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink"
           >
-            <DownloadIcon className="h-3.5 w-3.5" />
-            Resume
+            <DownloadIcon className="h-4 w-4" />
+            CV
           </a>
-          <button
-            ref={toggleRef}
-            type="button"
-            className="label flex h-11 items-center gap-3 bg-black px-4 text-paper lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((value) => !value)}
+          <Link
+            href="/#contact"
+            className="inline-flex rounded-full bg-black px-3.5 py-1.5 text-sm text-white transition-opacity hover:opacity-80"
+            onClick={() => setObservedId("contact")}
           >
-            {open ? "Close" : "Menu"}
-            <span className="relative block h-2.5 w-4" aria-hidden="true">
-              <span
-                className={`absolute left-0 top-0 h-px w-full bg-lime transition-transform duration-300 ${
-                  open ? "translate-y-[5px] rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`absolute bottom-0 left-0 h-px w-full bg-lime transition-transform duration-300 ${
-                  open ? "-translate-y-[4px] -rotate-45" : ""
-                }`}
-              />
-            </span>
-          </button>
+            Contact
+          </Link>
         </div>
+
+        <button
+          type="button"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-ink lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+        </button>
       </div>
 
       {open ? (
         <div
-          ref={menuRef}
           id="mobile-menu"
-          className="menu-panel pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto bg-black pb-8 pt-24 text-paper lg:hidden"
+          className="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-3xl border border-black/8 bg-white px-4 py-4 lg:hidden"
         >
-          <nav className="shell flex flex-1 flex-col" aria-label="Mobile">
-            {navItems.map((item, index) => {
+          <nav className="flex flex-col gap-1" aria-label="Mobile">
+            {navItems.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`flex items-baseline gap-4 border-b border-paper/15 py-3 ${
-                    isActive ? "text-paper" : ""
+                  className={`rounded-2xl px-3 py-3 text-base ${
+                    isActive ? "bg-black text-white" : "text-ink"
                   }`}
-                  aria-current={isActive ? "location" : undefined}
-                  onClick={() => select(item.id)}
+                  onClick={() => {
+                    setObservedId(item.id);
+                    setOpen(false);
+                  }}
                 >
-                  <span className="label text-paper/60">{pad(index + 1)}</span>
-                  <span className="display text-[clamp(2.6rem,11vw,4.5rem)]">{item.label}</span>
+                  {item.label}
                 </Link>
               );
             })}
-            <div className="mt-auto grid gap-3 pt-8 sm:grid-cols-3">
-              <a href={site.resumePath} download={site.resumeFileName} className="btn btn-light">
-                Resume
-                <DownloadIcon className="h-4 w-4" />
-              </a>
-              <a href={site.github.href} target="_blank" rel="noopener noreferrer" className="btn">
-                GitHub
-              </a>
-              <a href={site.linkedin.href} target="_blank" rel="noopener noreferrer" className="btn">
-                LinkedIn
-              </a>
-            </div>
           </nav>
+          <div className="mt-3 flex flex-col gap-2">
+            <a
+              href={site.resumePath}
+              download={site.resumeFileName}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 px-3 py-3 text-sm text-ink"
+            >
+              <DownloadIcon className="h-4 w-4" />
+              Download CV
+            </a>
+            <Link
+              href="/#contact"
+              className="inline-flex items-center justify-center rounded-full bg-black px-3 py-3 text-sm text-white"
+              onClick={() => {
+                setObservedId("contact");
+                setOpen(false);
+              }}
+            >
+              Contact
+            </Link>
+          </div>
         </div>
       ) : null}
     </header>
