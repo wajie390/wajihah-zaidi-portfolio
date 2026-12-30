@@ -1,34 +1,43 @@
 import Link from "next/link";
+import { LocalTime } from "@/components/LocalTime";
+import { Monogram } from "@/components/ui";
 import { navItems, site } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="bg-black text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 border-t border-white/10 px-4 py-10 sm:px-6 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="display text-3xl">{site.name}</p>
-          <p className="mt-2 max-w-sm text-sm leading-6 text-white/55">
-            Computer Science undergraduate portfolio covering software, mobile
-            development and AI/ML project work.
+    <footer className="overflow-hidden bg-black text-paper">
+      <div className="shell">
+        <div className="grid gap-8 border-t border-paper/20 py-10 md:grid-cols-3">
+          <div className="flex items-start gap-4">
+            <Monogram className="h-11 w-11 shrink-0 ring-1 ring-paper/20" />
+            <p className="max-w-xs text-sm leading-6 text-paper/65">
+              Computer Science undergraduate portfolio covering software, mobile development and
+              AI/ML project work.
+            </p>
+          </div>
+          <nav className="grid grid-cols-2 gap-2" aria-label="Footer">
+            {navItems.map((item) => (
+              <Link key={item.id} href={item.href} className="label underline-link w-fit py-1 text-paper/80 hover:text-paper">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="label flex flex-col gap-2 md:items-end">
+            <a href={site.github.href} target="_blank" rel="noopener noreferrer" className="underline-link py-1 hover:text-paper">GitHub</a>
+            <a href={site.linkedin.href} target="_blank" rel="noopener noreferrer" className="underline-link py-1 hover:text-paper">LinkedIn</a>
+            <a href={site.resumePath} download={site.resumeFileName} className="underline-link py-1 hover:text-paper">Resume</a>
+            <Link href="/#home" className="underline-link py-1 text-paper">Back to top ↑</Link>
+          </div>
+        </div>
+        <p className="display select-none whitespace-nowrap text-[24vw] leading-[0.8] text-charcoal 2xl:text-[23rem]" aria-hidden="true">
+          Wajihah
+        </p>
+        <div className="label flex flex-wrap justify-between gap-3 border-t border-paper/15 py-5 text-paper/60">
+          <p>© 2026 {site.name}. All rights reserved.</p>
+          <p>
+            {site.locationShort} / <LocalTime />
           </p>
         </div>
-
-        <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
-          {navItems.map((item) => (
-            <Link
-              key={item.id}
-              href={item.href}
-              className="text-sm text-white/60 transition-colors hover:text-white"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-      <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-white/45 sm:px-6">
-          © 2026 {site.name}. All rights reserved.
-        </p>
       </div>
     </footer>
   );

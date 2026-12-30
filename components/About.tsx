@@ -1,5 +1,7 @@
 import { Reveal } from "@/components/Reveal";
+import { ScrollText } from "@/components/ScrollText";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Label, NumberedList, Tags } from "@/components/ui";
 import { site } from "@/data/site";
 
 const highlights = [
@@ -21,24 +23,22 @@ const interests = [
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-28 border-t border-black/8">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-        <Reveal>
-          <SectionHeading
-            eyebrow="About"
-            title="An early-career developer, still in the work."
-            description="A Computer Science undergraduate at Universiti Teknologi MARA (UiTM), building software, mobile applications and AI-powered computer vision solutions."
-          />
-        </Reveal>
+    <section id="about" className="bg-paper">
+      <div className="shell py-24 lg:py-36">
+        <SectionHeading
+          index="02"
+          eyebrow="About"
+          title="Still in the work"
+          description="A Computer Science undergraduate at Universiti Teknologi MARA (UiTM), building software, mobile applications and AI-powered computer vision solutions."
+        />
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          <Reveal className="space-y-6 text-base leading-8 text-muted">
-            <p>
-              I am a Computer Science undergraduate at Universiti Teknologi MARA
-              (UiTM). My work so far has focused on turning practical problems
-              into working applications, from mobile nutrition tracking to
-              computer vision prototypes developed during internships.
-            </p>
+        <ScrollText
+          className="mt-16 max-w-5xl text-[clamp(1.6rem,3.2vw,3rem)] font-medium leading-[1.15] tracking-tight lg:ml-[16.66%]"
+          text="I am a Computer Science undergraduate at Universiti Teknologi MARA (UiTM). My work so far has focused on turning practical problems into working applications, from mobile nutrition tracking to computer vision prototypes developed during internships."
+        />
+
+        <div className="mt-20 grid gap-14 lg:grid-cols-12">
+          <Reveal className="space-y-6 text-base leading-8 text-muted lg:col-span-5">
             <p>
               I have hands-on experience with software development, Swift and
               SwiftUI mobile applications, Python, and AI/ML projects. That
@@ -52,39 +52,18 @@ export function About() {
               university projects and internships, and I am looking to continue
               growing in software, mobile and AI-related roles.
             </p>
-            <p className="text-sm uppercase tracking-[0.16em] text-mid">
-              {site.languages.join(" · ")}
-            </p>
+            <div className="pt-4 text-black">
+              <Label className="mb-3 text-muted">Languages</Label>
+              <Tags items={site.languages} />
+            </div>
+            <div className="pt-4 text-black">
+              <Label className="mb-3 text-muted">Career interests</Label>
+              <Tags items={interests} />
+            </div>
           </Reveal>
-
-          <Reveal delay={0.1} className="space-y-10">
-            <div>
-              <h3 className="text-[11px] uppercase tracking-[0.2em] text-mid">
-                Focus
-              </h3>
-              <ul className="mt-5 space-y-4">
-                {highlights.map((item) => (
-                  <li key={item} className="border-t border-black/8 pt-4 text-sm leading-6 text-ink">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-[11px] uppercase tracking-[0.2em] text-mid">
-                Career interests
-              </h3>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {interests.map((interest) => (
-                  <span
-                    key={interest}
-                    className="rounded-full border border-black/10 px-3 py-1.5 text-sm text-ink"
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
+          <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+            <h3 className="label mb-4 text-muted">Focus</h3>
+            <NumberedList items={highlights} />
           </Reveal>
         </div>
       </div>
